@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="icon" href="data:">
+<title></title>
+</head>
+<body>
+</body>
+<script type="module">
+import { FullscreenCanvas } from "https://code4fukui.github.io/fullscreen-canvas/fullscreen-canvas.js";
+
+const ptn = [170, 240, 172, 92, 184, 180, 120];
+
+const fc = new FullscreenCanvas((g, w, h) => {
+  g.fillStyle = "white";
+  g.fillRect(0, 0, w, h);
+
+  //const t = Math.floor(Math.random() * 8);
+  const t = ((performance.now() / 1000) >> 0) % 7;
+
+  const cw = Math.min(w / 10, h / 5);
+  const nw = Math.floor(w / cw);
+  const nh = Math.floor(h / cw);
+
+  g.fillStyle = "black";
+  for (let i = 0; i < 8; i++) {
+    if (ptn[t] & (1 << (7 - i))) {
+      const x = ((nw - 2) / 2 + (i & 1)) * cw;
+      const y = ((i >> 1) + (nh - 4) / 2) * cw;
+      g.fillRect(x, y, cw, cw);
+    }
+  }
+  requestAnimationFrame(() => fc.redraw());
+});
+document.body.appendChild(fc);
+
+</script>

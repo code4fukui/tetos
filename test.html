@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="icon" href="data:">
+<title></title>
+</head>
+<body>
+</body>
+<script type="module">
+const redraw = (g, w, h) => {
+  g.lineWidth = 1;
+  g.beginPath();
+  g.moveTo(0, 0);
+  g.lineTo(w, h);
+  g.stroke();
+};
+
+const canvas = document.createElement("canvas");
+const g = canvas.getContext("2d");
+document.body.appendChild(canvas);
+document.body.style.margin = 0;
+const onresize = () => {
+  const dpr = devicePixelRatio;
+  const w = innerWidth;
+  const h = innerHeight;
+  const w2 = w * dpr;
+  const h2 = h * dpr;
+  canvas.style.width = w + "px";
+  canvas.style.height = h + "px";
+  canvas.width = w2;
+  canvas.height = h2;
+  redraw(g, w2, h2);
+};
+addEventListener("resize", onresize);
+onresize();
+
+</script>

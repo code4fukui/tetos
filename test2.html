@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="icon" href="data:">
+<title></title>
+</head>
+<body>
+</body>
+<script type="module">
+import { FullscreenCanvas } from "./fullscreen-canvas.js";
+
+document.body.appendChild(new FullscreenCanvas((g, w, h) => {
+  g.beginPath();
+  g.moveTo(w, 0);
+  g.lineTo(0, h);
+  g.stroke();
+}));
+
+</script>
